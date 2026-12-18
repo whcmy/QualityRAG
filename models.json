@@ -1,0 +1,44 @@
+{
+  "bge.onnx": [
+    "Xenova/bge-m3",
+    "4de13258303883538bd53b696b452bf8099f0858",
+    "onnx/model_quantized.onnx",
+    "0826f8c1ab9edf1801db86c61919d4d108e8bfc0b809ec823ad366882ff0b77d",
+    569694530
+  ],
+  "token.json": [
+    "Xenova/bge-m3",
+    "4de13258303883538bd53b696b452bf8099f0858",
+    "tokenizer.json",
+    "6710678b12670bc442b99edc952c4d996ae309a7020c1fa0096dd245c2faf790",
+    17082821
+  ],
+  "rerank.onnx": [
+    "onnx-community/bge-reranker-v2-m3-ONNX",
+    "6f5ff65298512715a1e669753bc754d2bc8f367b",
+    "onnx/model_quantized.onnx",
+    "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+    570727094
+  ],
+  "rtoken.json": [
+    "onnx-community/bge-reranker-v2-m3-ONNX",
+    "6f5ff65298512715a1e669753bc754d2bc8f367b",
+    "tokenizer.json",
+    "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
+    17082900
+  ],
+  "qwen.onnx": [
+    "onnx-community/Qwen2.5-0.5B-Instruct",
+    "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    "onnx/model_quantized.onnx",
+    "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100",
+    512096557
+  ],
+  "qtoken.json": [
+    "onnx-community/Qwen2.5-0.5B-Instruct",
+    "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    "tokenizer.json",
+    "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+    7031673
+  ]
+}

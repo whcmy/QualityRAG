@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>质量规程 · 智能问答与检索评测 | QualityRAG</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.7 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#111821;background:#f4f7fa;--navy:#102c50;--line:#d3deea;--sub:#475e79}header{background:white;border-bottom:1px solid var(--line)}main,.top{max-width:1190px;margin:auto;padding:0 30px}.top,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:13px}.top{min-height:74px}.brand{font-size:18px;color:var(--navy);font-weight:700;border-left:5px solid;padding-left:11px}.tag,small,.note,footer{color:var(--sub);font-size:13px}.tag{letter-spacing:1px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #b9cadd;padding:7px 13px;border-radius:5px;max-width:100%}button,a,summary{cursor:pointer;color:var(--navy);font-weight:600}button:hover,select:hover{border-color:var(--navy);background:#f1f5fa}button:disabled{opacity:.6;cursor:wait}.primary,.primary:hover{background:var(--navy);color:white;padding:10px 20px}.flat{background:none;border:none;padding:0;text-align:left}a{font-size:14px;text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:30px;margin:3px 0 4px}h2{font-size:18px;color:var(--navy)}h3{font-size:15px}.head{padding:28px 0 22px}nav{justify-content:flex-start;gap:32px;border-bottom:1px solid var(--line);margin:0 0 17px}nav button{border:none;background:transparent;border-radius:0;padding:9px 0;border-bottom:3px solid transparent;color:#4a617b}nav .on{color:var(--navy);border-color:var(--navy)}.card{padding:21px 24px;border:1px solid var(--line);border-radius:9px;background:white;margin-bottom:15px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px}.controls{justify-content:flex-start}.controls label{font-size:14px}form{display:flex;gap:9px;margin:13px 0 0}form input{min-width:0;flex:1}form button{white-space:nowrap}.badge{color:var(--navy);background:#eaf1fa;padding:2px 9px;border-radius:4px;font-size:13px;font-weight:600}.answer{font-size:19px;line-height:1.8;margin:12px 0 18px}.evidence{border-left:3px solid var(--navy);padding-left:13px;margin:12px 0}.evidence p{margin:5px 0}.line{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}details{margin-top:12px}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{padding:9px 7px;border-bottom:1px solid #e2e9f1;text-align:right}th{color:var(--sub);font-weight:500}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;margin:8px 0}tr.active,.shade{background:#edf3fa}.mini{font-size:12px;line-height:1.6}.trace{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.trace div{border-bottom:2px solid #a6bad0;flex:1;min-width:76px}.trace b{font-size:13px;display:block}.examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.examples button{font-size:13px;padding:4px 10px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-bottom:13px}.summary div{padding-right:8px}.summary b{font-size:24px;color:var(--navy);display:block}#pick{width:100%;margin-top:10px}footer{margin:5px 0 22px}.wide{min-width:240px;max-width:420px;white-space:normal}#note{margin-top:8px}
+@media(max-width:790px){main,.top{padding:0 14px}.top{padding:14px;gap:8px}.grid{display:block}.summary{grid-template-columns:1fr 1fr}.card{padding:16px}.head{padding:18px 0 12px}h1{font-size:23px}.brand{font-size:16px}.top .tag{font-size:11px}nav{gap:18px}form{flex-wrap:wrap}form input{flex-basis:100%}.answer{font-size:17px}.controls{gap:8px}td,th{padding:7px 5px;font-size:13px}}
+</style></head><body>
+<header><div class="top"><div class="brand">企业规程问答　<small>QualityRAG</small></div><div class="tag">BGE-M3　/　BGE-Reranker-v2-m3　/　Qwen2.5</div></div></header>
+<main>
+<div class="head"><div class="tag">企业知识库　 /　 LangGraph 工作流</div><h1>质量规程问答与证据核验</h1><p id="intro"></p></div>
+<nav><button id="read" class="on">问答与依据</button><button id="report">48 题评测</button><button id="arch">系统说明</button></nav>
+<section id="ask">
+<div class="card">
+<div class="row"><h2 id="qtitle">选择一条测试记录</h2><span class="badge" id="mode"></span></div>
+<div id="live" hidden><form><input id="q" required maxlength="240" aria-label="问题" value="停线多久要升级？"><button class="primary" id="askBtn">运行真实问答</button></form>
+<div class="controls" style="margin-top:12px"><label>角色 <select id="role"><option>公开</option><option>采购</option></select></label><label>适用日期 <input type="date" id="day" value="2026-12-18"></label><label><input type="checkbox" id="use" checked> Qwen 生成与核验</label></div></div>
+<select id="pick" aria-label="选择评测问题"></select><div id="chips" class="examples"></div><div class="note" id="note" aria-live="polite"></div></div>
+<div class="grid" id="out"></div>
+</section>
+<section id="scores" hidden><div class="card"><div id="summary" class="summary"></div><h2>同一批条款题，比较四个检索阶段</h2><div id="metrics" class="scroll"></div>
+<p class="note">只对 32 道条款题统计排序。MRR@3 为目标条款在前三名中的排名倒数均值，未进入前三记 0。融合采用 RRF，重排只看融合后的前 6 条。</p>
+<p id="note2" class="line"></p></div><div class="card"><div class="row"><h2>逐题复核</h2><select id="filter" aria-label="筛选结果"><option value="all">全部 48 题</option><option value="fallback">回退原文</option><option value="fail">未通过</option><option value="change">重排改变首位</option><option value="generated">采用模型草稿</option></select></div><div id="rows" class="scroll"></div>
+<div class="note">点击问题查看该次模型草稿、条款和重排分数。通过条件为编号或动作正确，且最终展示文本含预期关键词。回退后展示的是原文，也参与判定。</div></div></section>
+<section id="about" hidden><div class="card"><h2>从提问到核验</h2>
+<p class="line"><b>1　分流与过滤</b>　LangGraph 分流供应商查数与制度问答。查数读取 SQL 汇总数据。规程检索先根据角色与适用日期筛选有效版本，保留可访问的候选。角色由演示者选择，不具备企业身份认证功能。</p>
+<p class="line"><b>2　召回与重排</b>　用 BGE-M3 的 1,024 维向量与 sqlite-vec 实现余弦检索，BM25 进行字词匹配。两路各取最多 8 条，RRF 融合后取前 6 条，交给 BGE-Reranker-v2-m3 对问题与条款逐对打分。</p>
+<p class="line"><b>3　生成与核验</b>　Qwen2.5-0.5B-Instruct 只接收问题和排名第一的条款。对草稿检查数字、单位和原句，无法匹配就展示条款。匹配原句仍可能遗漏前提，需核对全文。草稿不能直接用于生产决策。</p>
+<p class="line"><b>4　实验范围</b>　基于 10 份模拟规程及 2 份历史版本，共 36 条。12 道开发题用于设置拒答阈值。48 道自编回归题分为 32 道条款、8 道资料不足、4 道角色限制、4 道数值查询。回放与实时提问的结果互不覆盖。</p></div></section>
+<footer>个人项目演示　·　规程为模拟数据　·　供应商数据来自微软公开样本　·　模型通过 ONNX Runtime 在 CPU 上推理</footer>
+</main><script>
+const DATA=__RESULTS__, $=id=>document.getElementById(id), live=/^https?:$/.test(location.protocol)&&['localhost','127.0.0.1'].includes(location.hostname);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const statusText={fallback:'已回退原文',generated:'草稿通过核验',restricted:'角色限制',abstain:'依据不足',quote:'仅检索',data:'SQL 查询',clarify:'需补充信息'};
+const steps={route:'问题分流',sql:'读取数据',retrieve:'双路召回',rerank:'模型重排',decide:'阈值判断',generate:'生成草稿',verify:'引文核验'};
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+const tr=(arr,sel=false)=>'<tr class="'+(sel?'active':'')+'">'+arr.map(h=>'<td>'+h+'</td>').join('')+'</tr>';
+function tab(i){['ask','scores','about'].forEach((k,j)=>{$(k).hidden=i!==j;$(['read','report','arch'][j]).classList.toggle('on',i===j)});window.scrollTo(0,0)}
+['read','report','arch'].forEach((x,j)=>$(x).onclick=()=>tab(j));
+$('intro').textContent=live?'本地服务已打开。可提交新问题，也可查看 48 道自编题的实际运行记录。':'本页可离线回放 48 道题的真实运行记录。要提新问题，请启动源码包里的本地服务。';
+$('live').hidden=!live;
+$('qtitle').textContent=live?'输入问题，或选择下方记录回放':'选择问题，查看实际推理记录';
+let rows=DATA.tests,s=DATA.summary;
+$('pick').innerHTML=rows.map((r,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+'　'+esc(r.q)+'</option>').join('');
+function show(r,rec){
+ $('mode').textContent=rec?'实测回放　/　'+r.role+'　'+r.day:'本次请求　/　'+r.role+'　'+r.day;
+ $('note').textContent=rec?'回放问题　'+r.q+'　·　预期 '+r.gold+'　·　实际 '+r.choice+'　·　'+(r.passed?'通过':'未通过'):'本次提问　'+r.q;
+ let h=r.top;
+ const evidence=r.quote?'<div class="evidence"><h3>'+esc(h.id)+'　'+esc(h.label)+'</h3><small>'+esc(h.title)+'　v'+esc(h.version)+'　·　'+esc(h.date)+' 生效</small><p>'+esc(r.quote)+'</p></div>':'';
+ const draft='draft' in r?'<div class="line"><h3>Qwen 生成草稿　<small>未经人工确认</small></h3><p>'+esc(r.draft||'空输出')+'</p><div class="note">'+esc(r.reason)+'</div></div>':'';
+ const votes=(r.hits||[]).length?'<div class="scroll">'+table(['候选条款','融合名次','重排名次','重排分'],r.hits.map((v,i)=>tr([esc(v.id)+'　'+esc(v.label),v.before,i+1,v.logit.toFixed(2)],!i)))+'</div><p class="note">分数是模型原始输出，不能当作概率。分数低于 '+s.threshold+' 时拒答。</p>':'<p class="note">该问题不需要检索规程，未调用生成模型。</p>';
+ $('out').innerHTML='<div class="card"><div class="row"><h2>最终答复</h2><span class="badge">'+statusText[r.status]+'</span></div><div class="answer">'+esc(r.answer)+'</div>'+evidence+draft+'</div><div class="card"><h2>候选条款如何排序</h2>'+votes+'<h3 class="line">LangGraph 执行记录</h3><div class="trace">'+r.trace.map(t=>'<div><b>'+steps[t.node]+'</b><small>'+t.ms+' ms</small></div>').join('')+'</div><p class="note" style="margin-top:10px">耗时来自对应运行环境，首次推理包含模型加载。</p></div>';
+}
+function replay(i){tab(0);$('pick').value=i;let r=rows[i];if(live){$('q').value=r.q;$('role').value=r.role;$('day').value=r.day}show(r,true)}
+$('pick').onchange=()=>replay(+$('pick').value);
+$('chips').innerHTML=[[5,'复产审批'],[7,'8D 时限'],[18,'量具校准'],[32,'越权访问'],[44,'供应商查数']].map(([i,t])=>'<button onclick="replay('+i+')">'+t+'</button>').join('');
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();$('askBtn').disabled=true;$('note').textContent='正在本地运行，初次加载模型需要一些时间…';$('out').innerHTML='';
+ try{const res=await fetch('/api/rag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value,as_of:$('day').value,generate:$('use').checked,role:$('role').value})});let val=await res.json();if(!res.ok)throw Error(typeof val.detail==='string'?val.detail:'请核对输入或检查本地服务');$('pick').selectedIndex=-1;show(val,false)}
+ catch(err){$('note').textContent=err.message}finally{$('askBtn').disabled=false}
+};
+$('summary').innerHTML=[[s.passed+' / 48','最终判定通过'],[s.metrics.rerank.hit1+' / 32','首位命中'],[s.drafts,'实际生成次数'],[s.status.fallback||0,'回退原文次数']].map(([a,b])=>'<div><b>'+a+'</b>'+b+'</div>').join('');
+$('metrics').innerHTML=table(['阶段','首位命中','前三命中','MRR@3'],Object.entries(s.metrics).map(([k,v])=>tr([{bm25:'BM25',bge:'BGE-M3',rrf:'RRF 融合',rerank:'BGE 重排'}[k],v.hit1+' / 32',v.hit3+' / 32',v.mrr3.toFixed(3)],k==='rerank')));
+$('note2').textContent='生成 '+s.drafts+' 份草稿，直接采用 '+(s.status.generated||0)+' 份。回退会影响最终通过数，因此不能用 '+s.passed+'/48 表示大模型独立答对的比例。';
+function list(){let k=$('filter').value;let a=rows.map((r,i)=>[r,i]).filter(([r])=>k==='all'||r.status===k||k==='fail'&&!r.passed||k==='change'&&r.top&&r.top.before!==1);
+$('rows').innerHTML=a.length?table(['问题','预期','实际','处理','判定'],a.map(([r,i])=>tr(['<button class="flat wide" onclick="replay('+i+')">'+esc(r.q)+'</button>',r.gold,r.choice,statusText[r.status],r.passed?'通过':'未通过']))):'本次没有相应记录。'}
+$('filter').onchange=list;list();replay(5);
+</script></body></html>
